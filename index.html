@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c2410c" />
+  <title>絕區零｜無課新手初期攻略 Space</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --surface: #f2efea;
+      --border: #e0d9cf;
+      --border-soft: #ece6dc;
+      --text: #1f2224;
+      --muted: #5d6469;
+      --primary: #c2410c;
+      --primary-fg: #ffffff;
+      --primary-soft: rgba(194, 65, 12, 0.10);
+      --primary-line: rgba(194, 65, 12, 0.30);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.11);
+      --success-line: rgba(21, 128, 61, 0.32);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.11);
+      --warning-line: rgba(180, 83, 9, 0.32);
+      --accent: #0369a1;
+      --accent-soft: rgba(3, 105, 161, 0.11);
+      --accent-line: rgba(3, 105, 161, 0.30);
+      --shadow: 0 1px 2px rgba(20, 22, 24, 0.04), 0 6px 20px rgba(20, 22, 24, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121417;
+        --card: #1a1d21;
+        --surface: #22262c;
+        --border: #30363e;
+        --border-soft: #262b32;
+        --text: #f0f2f4;
+        --muted: #9da6b0;
+        --primary: #fb923c;
+        --primary-fg: #1c0f06;
+        --primary-soft: rgba(251, 146, 60, 0.14);
+        --primary-line: rgba(251, 146, 60, 0.36);
+        --success: #4ade80;
+        --success-soft: rgba(74, 222, 128, 0.14);
+        --success-line: rgba(74, 222, 128, 0.36);
+        --warning: #fbbf24;
+        --warning-soft: rgba(251, 191, 36, 0.14);
+        --warning-line: rgba(251, 191, 36, 0.36);
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+        --accent-line: rgba(56, 189, 248, 0.36);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #121417;
+      --card: #1a1d21;
+      --surface: #22262c;
+      --border: #30363e;
+      --border-soft: #262b32;
+      --text: #f0f2f4;
+      --muted: #9da6b0;
+      --primary: #fb923c;
+      --primary-fg: #1c0f06;
+      --primary-soft: rgba(251, 146, 60, 0.14);
+      --primary-line: rgba(251, 146, 60, 0.36);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --success-line: rgba(74, 222, 128, 0.36);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --warning-line: rgba(251, 191, 36, 0.36);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-line: rgba(56, 189, 248, 0.36);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 640px) {
+      .wrap { padding: 32px 24px 64px; gap: 20px; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 640px) {
+      .card { padding: 20px 22px; }
+    }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pill-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .meta-text { font-size: 12px; color: var(--muted); }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+    }
+    @media (min-width: 640px) {
+      h1 { font-size: 25px; }
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .subtitle strong { color: var(--text); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { color: var(--text); border-color: var(--text); }
+    .btn-active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-active:hover { color: var(--primary-fg); border-color: var(--primary); opacity: 0.92; }
+
+    .progress-box { margin-top: 16px; }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.28s ease;
+    }
+    .milestone { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .controls { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .tab-count { opacity: 0.8; font-size: 12px; }
+
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+    .item.done { border-color: var(--success-line); opacity: 0.86; }
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+    .check-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-wrap input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .item-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .item-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .btn-hint {
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-line); }
+    .badge-success { background: var(--success-soft); color: var(--success); border-color: var(--success-line); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-line); }
+    .badge-accent  { background: var(--accent-soft);  color: var(--accent);  border-color: var(--accent-line); }
+
+    .item-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .item.done .item-title { text-decoration: line-through; color: var(--muted); }
+    .item-short { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .details-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.22s ease;
+    }
+    .details-panel.open { grid-template-rows: 1fr; }
+    .details-inner { overflow: hidden; }
+    .details-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .details-box { margin-left: 32px; }
+    }
+    .details-box ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+    }
+    .tip-box {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tip-box strong { color: var(--text); }
+
+    h2 { margin: 0 0 2px; font-size: 16px; }
+    .ref-sub { margin: 0; font-size: 12px; color: var(--muted); }
+    .ref-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 14px 0 12px; padding-bottom: 2px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .subcard {
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+    }
+    .subcard.hi-success { border-color: var(--success-line); }
+    .subcard.hi-primary { border-color: var(--primary-line); }
+    .subcard.hi-warning { border-color: var(--warning-line); }
+    .subcard.hi-accent  { border-color: var(--accent-line); }
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .subcard-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    .subcard-big { font-size: 17px; font-weight: 700; margin: 2px 0 4px; color: var(--text); }
+    .subcard p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    td.key { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; color: var(--text); }
+    td.note { color: var(--muted); }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .item-ref-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+    }
+    .item-ref-card.hi-warning { border-color: var(--warning-line); }
+    .item-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #1c2126;
+    }
+    .item-ref-body { min-width: 0; flex: 1; }
+    .item-ref-body .subcard-title { margin-bottom: 3px; }
+    .item-ref-body p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .item-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .note-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .note-box strong { color: var(--text); }
+
+    .footer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .ver { text-align: center; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header class="card">
+      <div class="header-bar">
+        <span class="pill-primary">無課專屬</span>
+        <div class="header-actions">
+          <button id="themeBtn" type="button" class="btn" title="切換深色／淺色">深色／淺色</button>
+          <button id="resetBtn" type="button" class="btn">重置勾選</button>
+        </div>
+      </div>
+      <div class="meta-text" style="margin-bottom:4px;">3.4 版本適用・不塞後期雜訊</div>
+      <h1>《絕區零》新手初期攻略 Space</h1>
+      <p class="subtitle">
+        照著打勾就能順順度過新手期。每項都有 <strong>Hint</strong>，點開才看詳細說明，避免一次看太多字。
+      </p>
+
+      <div class="progress-box">
+        <div class="progress-head">
+          <span class="meta-text">開荒進度（自動儲存在本機瀏覽器）</span>
+          <span id="progressText" class="mono" style="font-weight:600;">0 / 0</span>
+        </div>
+        <div class="track">
+          <div id="progressBar" class="fill"></div>
+        </div>
+        <p id="milestoneMsg" class="milestone">剛入坑？先把「1. 開局設定」打勾就好。</p>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <div class="controls">
+      <nav id="tabs" class="tabs" aria-label="階段篩選"></nav>
+      <button id="toggleAllBtn" type="button" class="btn" style="align-self:flex-start;">展開全部 Hint</button>
+    </div>
+
+    <!-- Checklist -->
+    <main id="checklistContainer" class="list"></main>
+
+    <!-- Quick Reference -->
+    <section class="card">
+      <h2>新手速查（時間 / 操作 / 角色定位 / 道具）</h2>
+      <p class="ref-sub">點分頁切換，需要時再看就好，不干擾上面的 Check List。</p>
+      <div id="refTabs" class="ref-tabs"></div>
+      <div id="refContent"></div>
+    </section>
+
+    <!-- Footer reminders -->
+    <footer class="card">
+      <div class="footer-head">
+        <h2 style="font-size:15px;">無課心態小提醒（看完就可以關掉攻略了）</h2>
+        <span class="meta-text">3.4 起步版</span>
+      </div>
+      <div class="grid-3">
+        <div class="subcard">
+          <div class="subcard-title">一次養好一隊</div>
+          <p>前期資源有限，集中拉滿 1 位主 C＋2 位隊友，推圖體感最順暢。</p>
+        </div>
+        <div class="subcard">
+          <div class="subcard-title">菲林別丟常駐</div>
+          <p>免費「菲林」留給限定 UP 體系核心，常駐池只用送的「原裝母帶」抽。</p>
+        </div>
+        <div class="subcard">
+          <div class="subcard-title">加到桌面隨時看</div>
+          <p>把這頁加到桌面捷徑，之後有更新只要重新整理（F5）就是最新版。</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="ver">《絕區零》個人開荒指南・進度自動儲存於此裝置瀏覽器</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'zzz_f2p_beginner_checklist_v1';
+    const THEME_KEY = 'zzz_f2p_theme_v1';
+
+    const STAGES = [
+      { id: 'all', label: '全部' },
+      { id: 'start', label: '1. 開局設定' },
+      { id: 'combat', label: '2. 戰鬥與組隊' },
+      { id: 'avoid', label: '3. 資源避坑' },
+      { id: 'milestone', label: '4. 進階里程碑' }
+    ];
+
+    const ITEMS = [
+      {
+        id: 'main_story', stage: 'start', badge: '優先', badgeType: 'primary',
+        title: '優先推主線劇情，解鎖活動與核心功能',
+        short: '先解鎖「活動」、「每日」與「零號空洞」，免費菲林來源最快。',
+        details: [
+          '完成主線序章「兔與繩」且繩網等級達 5 級後，就能開啟大多數限時活動。',
+          '開服早期的「電視導航（走格子）」系統已於 1.4 版本移除，閱讀舊攻略時可直接略過相關段落。',
+          '前期不用急著清光所有小支線，主線順順往前推、拉高繩網等級的報酬最豐厚。'
+        ],
+        tip: '主線戰鬥若覺得有點吃力，記得先檢查主 C 等級、音擎（武器）與核心技有沒有升。'
+      },
+      {
+        id: 'claim_collab', stage: 'start', badge: '必領', badgeType: 'success',
+        title: '領取 3.4／3.5 版本聯動免費福利',
+        short: '《崩壞：星穹鐵道》聯動期間登入即送限定 S 級「知更鳥」與養成材料。',
+        details: [
+          '活動期間登入遊戲，即可直接免費領取聯動限定 S 級代理人「知更鳥」及其指定養成材料。',
+          '參與指定限時活動還可免費獲得聯動邦布「帕姆」，以及加密母帶、邦布券與大量菲林。',
+          '如果還沒決定要抽哪隻限定主 C，這組免費福利就能讓你的開局陣容立刻成型一半。'
+        ],
+        tip: '記得在「活動」頁面逐項檢查期限，免費限定角色與邦布千萬別錯過！'
+      },
+      {
+        id: 'daily_routine', stage: 'start', badge: '省力', badgeType: 'accent',
+        title: '養成每日 5 分鐘例行習慣（咖啡・刮刮卡・錄影帶店）',
+        short: '每天花幾分鐘就能領滿日常菲林與額外電量（體力）。',
+        details: [
+          '六分街「報刊亭」每天刮一次刮刮卡，免費拿丁尼或偶爾中菲林。',
+          '咖啡店每天喝一杯咖啡補充額外電量，順便解每日活躍。',
+          '錄影帶店記得上架並開始營業，每天被動收丁尼。',
+          '消耗電量後領滿每日活躍獎勵即可下線，零壓力不肝。'
+        ],
+        tip: '《絕區零》日常非常快，忙碌時只要 5 分鐘內就能收工。'
+      },
+      {
+        id: 'combat_basics', stage: 'combat', badge: '必學', badgeType: 'success',
+        title: '掌握三大戰鬥節奏：黃光彈刀・紅光閃避・失衡連攜',
+        short: '看到黃光就切人、紅光就閃避，打滿黃條接連攜爆發。',
+        details: [
+          '敵人攻擊閃「黃光」時立刻切換角色，會觸發「極限支援（彈刀）」並大幅累積失衡值。',
+          '敵人攻擊閃「紅光」時按閃避，觸發「極限閃避」與反擊輸出。',
+          '怪物血條下方的黃條（失衡條）打滿後，使用重攻擊（強化特殊技、普攻末段或終結技）就會觸發「連攜技」。'
+        ],
+        tip: '終結技盡量留在「支援上好增益＋敵人進入失衡狀態」時施放，傷害差非常多！'
+      },
+      {
+        id: 'focus_one_team', stage: 'combat', badge: '推薦', badgeType: 'primary',
+        title: '前期先集中養好「1 隊主力（3 人）」',
+        short: '不要平均升級所有抽到的角色，主 C 永遠最先拉滿。',
+        details: [
+          '培養優先序：主 C 等級 & 音擎（武器）＞ 核心技 & 主力技能 ＞ 擊破／副 C ＞ 支援／防護 ＞ 驅動盤。',
+          '常見無痛隊形：直傷隊「強攻 + 擊破 + 支援/防護」；異常隊「雙異常 + 支援/防護」。',
+          '一隊練起來後，不管是主線、活動還是日常副本都會打得非常快。'
+        ],
+        tip: '輔助前期只要等級跟上、不會被秒殺即可，關鍵技能點高就很夠用。'
+      },
+      {
+        id: 'extra_ability', stage: 'combat', badge: '小技巧', badgeType: 'accent',
+        title: '組隊記得觸發主 C 的「額外能力」與邦布條件',
+        short: '只要隊伍符合同屬性、同陣營或特定特性就能白嫖強力增益。',
+        details: [
+          '每位代理人的核心技頁都有一個「額外能力」，滿足配隊條件才會啟動，對強度影響很大。',
+          '邦布（跟在旁邊幫忙打的小機器人）也有對應屬性或陣營的觸發條件，選對邦布能幫忙補異常、聚怪或回能。',
+          '不確定帶哪隻邦布時，前期先選泛用回能／輔助型邦布最省心。'
+        ],
+        tip: '想檢視角色搭配，可以在下方速查的「角色定位」分頁對照三大體系。'
+      },
+      {
+        id: 'no_purple_disc', stage: 'avoid', badge: '避坑', badgeType: 'warning',
+        title: '前期別浪費體力刷「紫色驅動盤」',
+        short: '後期全部都會換成 S 級金色盤，過渡期穿任務送的就夠。',
+        details: [
+          '驅動盤類似其他遊戲的裝備／聖遺物，初期紫盤很快就淘汰。',
+          '在繩網等級尚未開放穩定掉落 S 級金色驅動盤的高階副本之前，把電量拿去刷角色突破與技能素材最划算。',
+          '真的需要過渡套裝，把主線或系統送的直接強化一點點穿即可。'
+        ],
+        tip: '驅動盤分解會退還大部分素材，不用太怕暫時強化過渡盤，但不要花大量體力去刷它。'
+      },
+      {
+        id: 'save_battery', stage: 'avoid', badge: '避坑', badgeType: 'warning',
+        title: '回復體力的「乙太電池」前期先囤著',
+        short: '越晚用收益越高，留到開放最高階素材／金盤副本再集中開。',
+        details: [
+          '低繩網等級時刷副本的掉落效率較低，早早就把電池吃掉非常虧。',
+          '平常只要讓自然回復的電量不要滿到溢出即可，電池安心存背包。',
+          '等到後期急著拉起新抽到的限定主 C、或想集中刷 S 級金盤時再一次用。'
+        ],
+        tip: '乙太電池沒有使用期限，囤著永遠不虧。'
+      },
+      {
+        id: 'gacha_rule', stage: 'avoid', badge: '避坑', badgeType: 'warning',
+        title: '菲林只留「限定 UP 池」，不要丟常駐池',
+        short: '角色池 90 小保底／180 大保底，常駐池只用系統送的原裝母帶。',
+        details: [
+          '限定角色池約 75 抽進入軟保底，90 抽必出 S 級（50% 歪常駐，歪了下次必出當期限定），最多 180 抽大保底。',
+          '無課／微課不建議追全圖鑑、高命座或強抽專武，優先抽「體系核心」或「泛用強輔」。',
+          '商店每月重置時記得用遊戲內免費代幣換取加密母帶與原裝母帶。'
+        ],
+        tip: '菲林換抽卡券時務必看清楚：換彩虹卡帶「加密母帶」，別按錯成灰色的原裝母帶！'
+      },
+      {
+        id: 'hollow_zero', stage: 'milestone', badge: '每週', badgeType: 'accent',
+        title: '解鎖並每週清「零號空洞」拿免費菲林與邦布券',
+        short: '肉鴿（Roguelike）模式，每週打一次領滿懸賞獎勵。',
+        details: [
+          '零號空洞屬於不耗電量的趣味關卡，靠沿途撿「鳴徽」獲得強化 Buff。',
+          '每週刷新懸賞任務，提供穩定免費的菲林、邦布券與養成素材。',
+          '即使初期角色不多，也能用試用陣容或低難度順利領滿獎勵。'
+        ],
+        tip: '一週只要抽空打一兩場就好，不用給自己壓力硬衝最高難度。'
+      },
+      {
+        id: 'shiyu_defense', stage: 'milestone', badge: '目標', badgeType: 'primary',
+        title: '挑戰「式輿防衛戰」（深淵），能打幾層拿幾層',
+        short: '無課長期菲林來源之一，前期不用強求滿星通關。',
+        details: [
+          '式輿防衛戰前幾層難度低，只要 1 隊練度起來就能輕鬆拿獎勵。',
+          '後段關卡會需要 2 隊不同主力上場，這時再慢慢培養第二隊即可。',
+          '每期固定刷新，有空就進去掃一遍拿走能拿到的菲林。'
+        ],
+        tip: '別因為沒滿星就焦慮，深淵本來就是中後期慢慢補齊的目標。'
+      },
+      {
+        id: 'plan_second_team', stage: 'milestone', badge: '達標', badgeType: 'success',
+        title: '規劃好「第二隊輸出體系」與未來抽卡目標',
+        short: '主隊穩了以後再補另一隊屬性或體系，新手期就圓滿畢業！',
+        details: [
+          '可以根據第一隊缺少的屬性或玩法（例如第一隊玩直傷，第二隊就能組異常／紊亂隊）來決定後續抽卡。',
+          '留意後續版本前瞻公告，提前把菲林存好給真正喜歡且能補齊陣容的角色。',
+          '做到這格，你已經完全掌握《絕區零》的開荒節奏了！'
+        ],
+        tip: '之後只要把這頁收起來，照著自己的節奏爽快打怪與看劇情就好！'
+      }
+    ];
+
+    const REF_TABS = [
+      { id: 'time', label: '進度預估' },
+      { id: 'controls', label: '操作速查' },
+      { id: 'roles', label: '角色定位' },
+      { id: 'items', label: '道具與貨幣' }
+    ];
+
+    let state = { checked: {}, openHints: {}, activeStage: 'all', activeRefTab: 'time' };
+
+    function loadTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+      updateThemeBtn();
+    }
+    function updateThemeBtn() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const isDark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.getElementById('themeBtn').textContent = isDark ? '切換淺色' : '切換深色';
+    }
+    document.getElementById('themeBtn').onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const isDark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(THEME_KEY, next);
+      updateThemeBtn();
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') state.checked = parsed.checked || {};
+        }
+      } catch (e) { state.checked = {}; }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ checked: state.checked })); } catch (e) {}
+    }
+
+    function updateProgress() {
+      const total = ITEMS.length;
+      const done = ITEMS.filter(i => !!state.checked[i.id]).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressText').textContent = `${done} / ${total}（${pct}%）`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const msg = document.getElementById('milestoneMsg');
+      if (done === 0) msg.textContent = '剛入坑？先把「1. 開局設定」打勾就好。';
+      else if (done < 4) msg.textContent = '開局順暢！免費福利記得先領起來。';
+      else if (done < 8) msg.textContent = '戰鬥與組隊觀念到位了，打起來會爽很多！';
+      else if (done < total) msg.textContent = '避坑都做好了，放心開始挑戰每週空洞與深淵吧。';
+      else msg.textContent = '全部達標！你已經順利畢業，開心享受新艾利都的戰鬥與劇情吧。';
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('tabs');
+      tabsEl.innerHTML = '';
+      STAGES.forEach(st => {
+        const list = st.id === 'all' ? ITEMS : ITEMS.filter(i => i.stage === st.id);
+        const done = list.filter(i => !!state.checked[i.id]).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tab ${state.activeStage === st.id ? 'active' : ''}`;
+        btn.innerHTML = `<span>${st.label}</span><span class="mono tab-count">${done}/${list.length}</span>`;
+        btn.onclick = () => { state.activeStage = st.id; renderTabs(); renderList(); };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderList() {
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = '';
+      const visible = state.activeStage === 'all' ? ITEMS : ITEMS.filter(i => i.stage === state.activeStage);
+
+      visible.forEach(item => {
+        const isDone = !!state.checked[item.id];
+        const isOpen = !!state.openHints[item.id];
+
+        const article = document.createElement('article');
+        article.className = `item ${isDone ? 'done' : ''}`;
+
+        const top = document.createElement('div');
+        top.className = 'item-top';
+
+        const checkWrap = document.createElement('label');
+        checkWrap.className = 'check-wrap';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = isDone;
+        cb.onchange = () => {
+          state.checked[item.id] = cb.checked;
+          saveState(); updateProgress(); renderTabs(); renderList();
+        };
+        checkWrap.appendChild(cb);
+
+        const body = document.createElement('div');
+        body.className = 'item-body';
+        body.onclick = () => { state.openHints[item.id] = !state.openHints[item.id]; updateToggleAllBtn(); renderList(); };
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'item-meta-row';
+
+        const badge = document.createElement('span');
+        badge.className = `badge badge-${item.badgeType}`;
+        badge.textContent = item.badge;
+
+        const hintBtn = document.createElement('button');
+        hintBtn.type = 'button';
+        hintBtn.className = `btn btn-hint ${isOpen ? 'btn-active' : ''}`;
+        hintBtn.textContent = isOpen ? 'Hint ▲' : 'Hint ▼';
+        hintBtn.onclick = (e) => {
+          e.stopPropagation();
+          state.openHints[item.id] = !state.openHints[item.id];
+          updateToggleAllBtn();
+          renderList();
+        };
+
+        metaRow.appendChild(badge);
+        metaRow.appendChild(hintBtn);
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'item-title';
+        titleEl.textContent = item.title;
+
+        const shortEl = document.createElement('p');
+        shortEl.className = 'item-short';
+        shortEl.textContent = item.short;
+
+        body.appendChild(metaRow);
+        body.appendChild(titleEl);
+        body.appendChild(shortEl);
+
+        top.appendChild(checkWrap);
+        top.appendChild(body);
+        article.appendChild(top);
+
+        const panel = document.createElement('div');
+        panel.className = `details-panel ${isOpen ? 'open' : ''}`;
+        const inner = document.createElement('div');
+        inner.className = 'details-inner';
+        const listHtml = item.details.map(d => `<li>${d}</li>`).join('');
+        const tipHtml = item.tip ? `<div class="tip-box"><strong>小叮嚀：</strong>${item.tip}</div>` : '';
+        inner.innerHTML = `<div class="details-box"><ul>${listHtml}</ul>${tipHtml}</div>`;
+        panel.appendChild(inner);
+        article.appendChild(panel);
+
+        container.appendChild(article);
+      });
+    }
+
+    function updateToggleAllBtn() {
+      const allOpen = ITEMS.every(i => !!state.openHints[i.id]);
+      document.getElementById('toggleAllBtn').textContent = allOpen ? '收合全部 Hint' : '展開全部 Hint';
+    }
+
+    document.getElementById('toggleAllBtn').onclick = () => {
+      const allOpen = ITEMS.every(i => !!state.openHints[i.id]);
+      ITEMS.forEach(i => { state.openHints[i.id] = !allOpen; });
+      updateToggleAllBtn();
+      renderList();
+    };
+
+    document.getElementById('resetBtn').onclick = () => {
+      if (!confirm('確定要清除所有勾選進度嗎？')) return;
+      state.checked = {};
+      saveState(); updateProgress(); renderTabs(); renderList();
+    };
+
+    function renderRefTabs() {
+      const el = document.getElementById('refTabs');
+      el.innerHTML = '';
+      REF_TABS.forEach(tab => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tab ${state.activeRefTab === tab.id ? 'active' : ''}`;
+        btn.textContent = tab.label;
+        btn.onclick = () => { state.activeRefTab = tab.id; renderRefTabs(); renderRefContent(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderRefContent() {
+      const el = document.getElementById('refContent');
+      if (state.activeRefTab === 'time') {
+        el.innerHTML = `
+          <div class="grid-3">
+            <div class="subcard">
+              <div class="meta-text">休閒劇情派</div>
+              <div class="subcard-big mono">每天 10～20 分</div>
+              <p>只解日常＋慢慢看主線劇情，幾乎沒有進度壓力。</p>
+            </div>
+            <div class="subcard hi-primary">
+              <div class="meta-text">順路開荒派（推薦）</div>
+              <div class="subcard-big mono">每天 30～60 分</div>
+              <p>照這個 Space 推進主線、領活動福利、養好 1 隊主力，1～2 週就能打得很舒服。</p>
+            </div>
+            <div class="subcard">
+              <div class="meta-text">深淵挑戰派</div>
+              <div class="subcard-big mono">數週～長期</div>
+              <p>逐步拉起 2 隊以上陣容並刷取 S 級金盤詞條，挑戰式輿防衛戰與危局強襲戰。</p>
+            </div>
+          </div>
+          <div class="note-box"><strong>小提醒：</strong>《絕區零》不是開放世界，不用花大量時間跑圖開寶箱，日常解完就能關遊戲休息。</div>
+        `;
+      } else if (state.activeRefTab === 'controls') {
+        el.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>動作</th><th>PC 預設</th><th>Xbox 手把</th><th>新手備註</th></tr></thead>
+              <tbody>
+                <tr><td>普通攻擊</td><td class="key">滑鼠左鍵</td><td class="key">X</td><td class="note">基本連段、累積資源</td></tr>
+                <tr><td>閃避／衝刺</td><td class="key">Shift / 右鍵</td><td class="key">A</td><td class="note">看到<strong>紅光</strong>時按觸發極限閃避</td></tr>
+                <tr><td>特殊技／強化特殊技</td><td class="key">E</td><td class="key">Y</td><td class="note">能量夠時發光，可打斷並觸發連攜</td></tr>
+                <tr><td>切換下一位／彈刀</td><td class="key">Space</td><td class="key">RB</td><td class="note">看到<strong>黃光</strong>時按觸發極限支援！</td></tr>
+                <tr><td>切換上一位</td><td class="key">C</td><td class="key">LB</td><td class="note">進階雙向切人，新手可先只用 Space/RB</td></tr>
+                <tr><td>終結技</td><td class="key">Q</td><td class="key">RT</td><td class="note">喧響值滿後施放，盡量對失衡怪開</td></tr>
+                <tr><td>連攜技選擇</td><td class="key">左鍵 / 右鍵</td><td class="key">LB / RB</td><td class="note">失衡條打滿後重攻擊觸發</td></tr>
+                <tr><td>鎖定目標</td><td class="key">滑鼠中鍵</td><td class="key">按 R3</td><td class="note">群怪戰方便鎖定菁英怪</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box"><strong>節奏口訣：</strong><strong>「黃光切人彈刀、紅光閃避反擊、黃條滿了開連攜！」</strong>只要記住這三句就能打得非常帥又爽快。</div>
+        `;
+      } else if (state.activeRefTab === 'roles') {
+        el.innerHTML = `
+          <div class="grid-2">
+            <div class="subcard hi-primary">
+              <div class="title-row"><span class="subcard-title" style="margin:0;">強攻（直傷主 C）</span><span class="badge badge-primary">輸出核心</span></div>
+              <p>仰賴暴擊、爆傷與攻擊力。常見配隊為「強攻 + 擊破 + 支援/防護」，等失衡後爆發輸出。</p>
+            </div>
+            <div class="subcard hi-warning">
+              <div class="title-row"><span class="subcard-title" style="margin:0;">異常（異常／紊亂 C）</span><span class="badge badge-warning">輸出核心</span></div>
+              <p>靠快速累積屬性異常條打傷害，雙異常互蓋可觸發高爆發「紊亂」，常見「雙異常 + 支援/防護」。</p>
+            </div>
+            <div class="subcard hi-accent">
+              <div class="title-row"><span class="subcard-title" style="margin:0;">命破（獨立輸出體系）</span><span class="badge badge-accent">輸出核心</span></div>
+              <p>獨特的輸出機制定位，組隊時優先檢視該代理人的「額外能力」與適配拐。</p>
+            </div>
+            <div class="subcard">
+              <div class="title-row"><span class="subcard-title" style="margin:0;">擊破（失衡專家）</span><span class="badge badge-accent">功能輔助</span></div>
+              <p>高衝擊力與失衡倍率，負責快速打滿敵人下方黃條、觸發連攜技給主 C 爆發。</p>
+            </div>
+            <div class="subcard hi-success">
+              <div class="title-row"><span class="subcard-title" style="margin:0;">支援（增傷拐）</span><span class="badge badge-success">萬用輔助</span></div>
+              <p>提供攻擊、增傷、回能或減防等全隊增益，泛用度最高、最保值。</p>
+            </div>
+            <div class="subcard">
+              <div class="title-row"><span class="subcard-title" style="margin:0;">防護（護盾與生存）</span><span class="badge badge-success">生存輔助</span></div>
+              <p>提供護盾、抗打斷或團隊增益，能大幅提升高難關卡容錯率。</p>
+            </div>
+          </div>
+          <div class="note-box"><strong>組隊原則：</strong>先確定你想玩的<strong>主 C 類型（強攻／異常／命破）</strong>，再挑能觸發主 C「額外能力」的隊友與邦布！</div>
+        `;
+      } else {
+        el.innerHTML = `
+          <div class="stack">
+            <div class="item-ref-card hi-warning">
+              <img class="item-icon" src="assets/items/item_polychrome.jpg" alt="菲林示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">菲林（核心免費貨幣・別亂花！）</div>
+                <p>解主線、日常、活動與深淵拿到的珍貴貨幣。160 菲林可換 1 抽，務必留給限定 UP 池。</p>
+                <span class="item-tag">辨識特徵：發光的七彩稜鏡底片結晶</span>
+              </div>
+            </div>
+            <div class="item-ref-card hi-warning">
+              <img class="item-icon" src="assets/items/item_encrypted_tape.jpg" alt="加密母帶示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">加密母帶（限定 UP 池抽卡券）</div>
+                <p>用來抽限定 S 級角色與音擎。菲林兌換抽卡券時務必認準這個彩色卡帶！</p>
+                <span class="item-tag">辨識特徵：彩虹全像光澤的未來風卡帶</span>
+              </div>
+            </div>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/items/item_master_tape.jpg" alt="原裝母帶示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">原裝母帶（常駐池抽卡券）</div>
+                <p>只用來抽常駐池，用系統活動送的即可，絕對不要花菲林去換它。</p>
+                <span class="item-tag">辨識特徵：霧面灰黑配青綠線條的卡帶</span>
+              </div>
+            </div>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/items/item_battery.jpg" alt="乙太電池示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">乙太電池（體力回復道具）</div>
+                <p>每顆可回復 60 點電量（體力）。前期先囤著，等後期開放最高收益副本再一次用。</p>
+                <span class="item-tag">辨識特徵：發光橙黃色能源核心圓柱電池</span>
+              </div>
+            </div>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/items/item_boopon.jpg" alt="邦布券示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">邦布券（邦布調頻券）</div>
+                <p>專門用來抽邦布（戰鬥夥伴），不能課金直購、靠活動與空洞穩定白嫖，可以指定 S 級保底！</p>
+                <span class="item-tag">辨識特徵：白底金邊、印有兔耳機器人頭像的票券</span>
+              </div>
+            </div>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/items/item_denny.jpg" alt="丁尼示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">丁尼（通用金幣）</div>
+                <p>升級角色、武器、技能與驅動盤都會大量消耗。後期非常缺，前期別分散亂養無關角色。</p>
+                <span class="item-tag">辨識特徵：六角形金色齒輪浮雕硬幣</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-box"><strong>小提醒：</strong>以上圖示為依遊戲外觀特徵繪製的<strong>參考示意圖</strong>（避免盜圖或破圖），方便在遊戲背包中快速對照！</div>
+        `;
+      }
+    }
+
+    loadTheme();
+    loadState();
+    updateProgress();
+    renderTabs();
+    renderList();
+    updateToggleAllBtn();
+    renderRefTabs();
+    renderRefContent();
+  </script>
+</body>
+</html>
